@@ -3,18 +3,18 @@
 const DATA_UPDATED = "2026-11-28";
 
 const IMAGES = {
-  amber: "assets/img/bottle-amber.jpg?v=1.2.5",
-  navy: "assets/img/bottle-navy.jpg?v=1.2.5",
-  blush: "assets/img/bottle-blush.jpg?v=1.2.5",
-  white: "assets/img/bottle-white.jpg?v=1.2.5",
-  emerald: "assets/img/bottle-emerald.jpg?v=1.2.5",
-  ruby: "assets/img/bottle-ruby.jpg?v=1.2.5",
-  obsidian: "assets/img/bottle-obsidian.jpg?v=1.2.5",
-  aqua: "assets/img/bottle-aqua.jpg?v=1.2.5",
-  amethyst: "assets/img/bottle-amethyst.jpg?v=1.2.5",
-  honey: "assets/img/bottle-honey.jpg?v=1.2.5",
-  smoke: "assets/img/bottle-smoke.jpg?v=1.2.5",
-  copper: "assets/img/bottle-copper.jpg?v=1.2.5"
+  amber: "assets/img/bottle-amber.jpg?v=1.2.6",
+  navy: "assets/img/bottle-navy.jpg?v=1.2.6",
+  blush: "assets/img/bottle-blush.jpg?v=1.2.6",
+  white: "assets/img/bottle-white.jpg?v=1.2.6",
+  emerald: "assets/img/bottle-emerald.jpg?v=1.2.6",
+  ruby: "assets/img/bottle-ruby.jpg?v=1.2.6",
+  obsidian: "assets/img/bottle-obsidian.jpg?v=1.2.6",
+  aqua: "assets/img/bottle-aqua.jpg?v=1.2.6",
+  amethyst: "assets/img/bottle-amethyst.jpg?v=1.2.6",
+  honey: "assets/img/bottle-honey.jpg?v=1.2.6",
+  smoke: "assets/img/bottle-smoke.jpg?v=1.2.6",
+  copper: "assets/img/bottle-copper.jpg?v=1.2.6"
 };
 
 const SHOPS = [

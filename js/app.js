@@ -826,31 +826,38 @@ function initSeasonalEffects() {
 
   let width = window.innerWidth;
   let height = window.innerHeight;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   function resize() {
     width = window.innerWidth;
     height = window.innerHeight;
-    canvas.width = width;
-    canvas.height = height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
   window.addEventListener("resize", resize);
 
   const palettes = {
-    autumn: ["#C97A2B", "#D4AF6A", "#B85028", "#9E3324", "#E0A952", "#A85D22"],
-    winter: ["#FFFFFF", "#E2F1FF", "#C8E4FF", "#DCEBFF"],
-    spring: ["#F9C6D0", "#F4A6B8", "#FCE1E8", "#F7B5C8", "#FFE9F0"],
-    summer: ["#F5C55B", "#FFE08A", "#E8A938", "#FFF2B2"],
+    autumn: [
+      { main: "#D97724", tip: "#8F2D1C", vein: "rgba(255,238,205,0.45)" },
+      { main: "#E2A83B", tip: "#B5541C", vein: "rgba(255,244,214,0.45)" },
+      { main: "#B83B24", tip: "#6B1D14", vein: "rgba(255,222,198,0.4)" },
+      { main: "#C95E20", tip: "#8A3316", vein: "rgba(255,235,200,0.42)" },
+      { main: "#D4A045", tip: "#91611E", vein: "rgba(255,248,220,0.45)" }
+    ],
+    winter: ["#FFFFFF", "#F0F7FF", "#E0EEFF", "#DBEAFE"],
+    spring: [
+      { base: "#F47296", tip: "#FFF0F5" },
+      { base: "#F994B2", tip: "#FFF5F8" },
+      { base: "#EC6A8E", tip: "#FFE4EE" },
+      { base: "#FBB4C8", tip: "#FFFFFF" }
+    ],
+    summer: ["#FDE68A", "#FCD34D", "#F59E0B", "#FEF3C7"],
     doomsday: ["#10B981", "#34D399", "#6EE7B7", "#059669", "#A7F3D0"]
-  };
-
-  const seasonLabels = {
-    autumn: "Kuzgi barglar yoqildi 🍂",
-    winter: "Qishki qor uchqunlari yoqildi ❄️",
-    spring: "Bahorgi gul barglari yoqildi 🌸",
-    summer: "Yozgi quyosh uchqunlari yoqildi ☀️",
-    doomsday: "🛡️ Avengers: Doomsday rejimi faollashtirildi!",
-    off: "Fasl animatsiyasi o'chirildi"
   };
 
   const seasonBtnStyles = {
@@ -863,244 +870,474 @@ function initSeasonalEffects() {
   };
 
   let lightningBolts = [];
-
   let particles = [];
+  let windTime = 0;
+  let pointerBreeze = 0;
+  let lastPointerX = null;
+
+  window.addEventListener("pointermove", e => {
+    if (lastPointerX !== null) {
+      const dx = Math.max(-24, Math.min(24, e.clientX - lastPointerX));
+      pointerBreeze = Math.max(-2.2, Math.min(2.2, pointerBreeze + dx * 0.035));
+    }
+    lastPointerX = e.clientX;
+  }, { passive: true });
+
+  function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
 
   function createParticle(season, randomY) {
-    const colors = palettes[season] || palettes.autumn;
+    const z = 0.35 + Math.random() * 0.65; // 0.35 (uzoq) .. 1.0 (yaqin)
     if (season === "winter") {
+      const roll = Math.random();
+      const kind = roll < 0.32 ? 1 : (roll < 0.85 ? 0 : 2); // 1: kristall qor, 0: yumshoq qor, 2: muz uchquni
+      const baseSize = kind === 1 ? (5 + z * 5.5) : (kind === 0 ? (2.2 + z * 3.6) : (1.5 + z * 2.2));
       return {
         x: Math.random() * width,
-        y: randomY ? Math.random() * height : -20 - Math.random() * 60,
-        size: 3.5 + Math.random() * 5.5,
-        speedY: 0.7 + Math.random() * 1.15,
-        speedX: -0.3 + Math.random() * 0.6,
-        swayAmp: 0.35 + Math.random() * 0.65,
-        swayFreq: 0.014 + Math.random() * 0.018,
+        y: randomY ? Math.random() * height : -20 - Math.random() * 70,
+        z,
+        kind,
+        size: baseSize,
+        speedY: (0.45 + Math.random() * 0.65) * (0.55 + z * 0.75),
+        speedX: (-0.18 + Math.random() * 0.36) * z,
+        swayAmp: (0.28 + Math.random() * 0.55) * z,
+        swayFreq: 0.7 + Math.random() * 1.1,
         angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.02,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        alpha: 0.55 + Math.random() * 0.4,
-        tick: Math.random() * 100
+        spin: (Math.random() - 0.5) * 0.018 * (kind === 1 ? 1.4 : 0.4),
+        twinklePhase: Math.random() * Math.PI * 2,
+        twinkleSpeed: 1.5 + Math.random() * 2.5,
+        color: pick(palettes.winter),
+        alpha: (0.42 + z * 0.48) * (kind === 0 ? 0.9 : 1),
+        phase: Math.random() * Math.PI * 2
       };
     }
     if (season === "doomsday") {
       return {
         x: Math.random() * width,
         y: randomY ? Math.random() * height : height + 20 + Math.random() * 80,
-        size: 2.2 + Math.random() * 5.2,
-        speedY: -(1.1 + Math.random() * 2.2),
-        speedX: -0.6 + Math.random() * 1.2,
-        swayAmp: 0.7 + Math.random() * 1.1,
-        swayFreq: 0.025 + Math.random() * 0.03,
+        z,
+        size: (1.8 + Math.random() * 4.2) * (0.6 + z * 0.65),
+        speedY: -(0.9 + Math.random() * 1.8) * (0.6 + z * 0.7),
+        speedX: (-0.4 + Math.random() * 0.8) * z,
+        swayAmp: (0.5 + Math.random() * 0.9) * z,
+        swayFreq: 1.2 + Math.random() * 1.8,
         angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.08,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        alpha: 0.45 + Math.random() * 0.5,
-        pulseSpeed: 0.08 + Math.random() * 0.08,
-        tick: Math.random() * 100
+        spin: (Math.random() - 0.5) * 0.06,
+        color: pick(palettes.doomsday),
+        alpha: 0.35 + z * 0.6,
+        pulseSpeed: 2.5 + Math.random() * 3.5,
+        phase: Math.random() * Math.PI * 2
       };
     }
     if (season === "summer") {
+      const kind = Math.random() < 0.25 ? 1 : 0; // 0: iliq quyosh uchquni, 1: yulduzcha shu'la
       return {
         x: Math.random() * width,
         y: randomY ? Math.random() * height : height + 20 + Math.random() * 60,
-        size: 3 + Math.random() * 6.5,
-        speedY: -(0.35 + Math.random() * 0.7),
-        speedX: -0.25 + Math.random() * 0.5,
-        swayAmp: 0.3 + Math.random() * 0.6,
-        swayFreq: 0.015 + Math.random() * 0.02,
-        angle: 0,
-        spin: 0,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        alpha: 0.35 + Math.random() * 0.45,
-        pulseSpeed: 0.03 + Math.random() * 0.04,
-        tick: Math.random() * 100
+        z,
+        kind,
+        size: (2.5 + Math.random() * 5.5) * (0.55 + z * 0.65),
+        speedY: -(0.22 + Math.random() * 0.48) * (0.6 + z * 0.6),
+        speedX: (-0.2 + Math.random() * 0.4) * z,
+        swayAmp: (0.35 + Math.random() * 0.6) * z,
+        swayFreq: 0.8 + Math.random() * 1.2,
+        angle: Math.random() * Math.PI,
+        spin: (Math.random() - 0.5) * 0.015,
+        color: pick(palettes.summer),
+        alpha: 0.28 + z * 0.52,
+        pulseSpeed: 1.4 + Math.random() * 2.2,
+        phase: Math.random() * Math.PI * 2
       };
     }
     if (season === "spring") {
+      const kind = Math.random() < 0.16 ? 1 : 0; // 0: sakura gulbargi, 1: butun 5 bargli gul
       return {
         x: Math.random() * width,
-        y: randomY ? Math.random() * height : -25 - Math.random() * 70,
-        size: 7 + Math.random() * 7,
-        speedY: 0.55 + Math.random() * 0.95,
-        speedX: 0.25 + Math.random() * 0.6,
-        swayAmp: 0.55 + Math.random() * 0.9,
-        swayFreq: 0.015 + Math.random() * 0.02,
+        y: randomY ? Math.random() * height : -25 - Math.random() * 75,
+        z,
+        kind,
+        size: (kind === 1 ? 6.5 : 5.5 + Math.random() * 4.5) * (0.6 + z * 0.6),
+        speedY: (0.45 + Math.random() * 0.65) * (0.55 + z * 0.65),
+        speedX: (0.18 + Math.random() * 0.45) * z,
+        swayAmp: (0.55 + Math.random() * 0.85) * z,
+        swayFreq: 0.9 + Math.random() * 1.1,
         angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.04,
+        spin: (Math.random() - 0.5) * 0.032,
         flip: Math.random() * Math.PI * 2,
-        flipSpeed: 0.025 + Math.random() * 0.03,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        alpha: 0.55 + Math.random() * 0.35,
-        tick: Math.random() * 100
+        flipSpeed: 1.2 + Math.random() * 1.6,
+        color: pick(palettes.spring),
+        alpha: 0.48 + z * 0.44,
+        phase: Math.random() * Math.PI * 2
       };
     }
     // autumn
     return {
       x: Math.random() * width,
-      y: randomY ? Math.random() * height : -30 - Math.random() * 80,
-      size: 9 + Math.random() * 11,
-      speedY: 0.65 + Math.random() * 1.15,
-      speedX: -0.35 + Math.random() * 0.7,
-      swayAmp: 0.4 + Math.random() * 0.9,
-      swayFreq: 0.012 + Math.random() * 0.02,
+      y: randomY ? Math.random() * height : -35 - Math.random() * 85,
+      z,
+      kind: Math.floor(Math.random() * 3), // 0: chinor, 1: eman, 2: qayin
+      size: (8 + Math.random() * 8) * (0.55 + z * 0.65),
+      speedY: (0.55 + Math.random() * 0.85) * (0.55 + z * 0.65),
+      speedX: (-0.2 + Math.random() * 0.5) * z,
+      swayAmp: (0.6 + Math.random() * 1.0) * z,
+      swayFreq: 0.8 + Math.random() * 1.1,
       angle: Math.random() * Math.PI * 2,
-      spin: (Math.random() - 0.5) * 0.035,
+      spin: (Math.random() - 0.5) * 0.03,
       flip: Math.random() * Math.PI * 2,
-      flipSpeed: 0.02 + Math.random() * 0.03,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      alpha: 0.45 + Math.random() * 0.35,
-      kind: Math.floor(Math.random() * 2),
-      tick: Math.random() * 100
+      flipSpeed: 1.1 + Math.random() * 1.5,
+      color: pick(palettes.autumn),
+      alpha: 0.45 + z * 0.48,
+      phase: Math.random() * Math.PI * 2
     };
   }
 
   function rebuildParticles(season) {
     if (season === "off") {
       particles = [];
+      lightningBolts = [];
       return;
     }
-    const baseCount = season === "doomsday" ? 52 : (season === "winter" ? 42 : (season === "summer" ? 28 : 30));
-    const count = Math.min(baseCount, Math.max(18, Math.floor(width / 36)));
+    const baseCount = season === "winter" ? 64 : (season === "doomsday" ? 56 : (season === "spring" ? 42 : (season === "summer" ? 36 : 38)));
+    const count = Math.min(baseCount, Math.max(22, Math.floor(width / 24)));
     particles = Array.from({ length: count }, () => createParticle(season, true));
+    particles.sort((a, b) => a.z - b.z);
+  }
+
+  function drawSnowflake(p) {
+    const r = p.size;
+    if (p.kind === 0) {
+      // Soft atmospheric snow orb with subtle cool rim so it's crisp on light ivory too
+      ctx.globalAlpha = p.alpha;
+      const g = ctx.createRadialGradient(0, 0, r * 0.1, 0, 0, r * 1.45);
+      g.addColorStop(0, "rgba(255, 255, 255, 0.98)");
+      g.addColorStop(0.5, "rgba(224, 240, 255, 0.72)");
+      g.addColorStop(0.82, "rgba(147, 197, 253, 0.28)");
+      g.addColorStop(1, "rgba(147, 197, 253, 0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 1.45, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
+    if (p.kind === 2) {
+      // Tiny ice glint
+      const twinkle = 0.45 + 0.55 * Math.sin(windTime * p.twinkleSpeed + p.twinklePhase);
+      ctx.globalAlpha = p.alpha * twinkle;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.shadowColor = "rgba(96, 165, 250, 0.7)";
+      ctx.shadowBlur = 6;
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 1.5);
+      ctx.lineTo(r * 0.45, 0);
+      ctx.lineTo(0, r * 1.5);
+      ctx.lineTo(-r * 0.45, 0);
+      ctx.closePath();
+      ctx.fill();
+      return;
+    }
+    // 6-pointed dendritic crystal snowflake
+    ctx.rotate(p.angle);
+    ctx.globalAlpha = p.alpha;
+    ctx.shadowColor = "rgba(59, 130, 246, 0.45)";
+    ctx.shadowBlur = 4 * p.z;
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.lineCap = "round";
+    ctx.lineWidth = Math.max(0.9, r * 0.14);
+
+    for (let k = 0; k < 6; k++) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -r);
+      // Inner & outer crystal side branches
+      const b1 = -r * 0.45;
+      const b2 = -r * 0.72;
+      ctx.moveTo(-r * 0.24, b1 + r * 0.18);
+      ctx.lineTo(0, b1);
+      ctx.lineTo(r * 0.24, b1 + r * 0.18);
+      ctx.moveTo(-r * 0.18, b2 + r * 0.14);
+      ctx.lineTo(0, b2);
+      ctx.lineTo(r * 0.18, b2 + r * 0.14);
+      ctx.stroke();
+      ctx.rotate(Math.PI / 3);
+    }
+    ctx.fillStyle = "#E0F2FE";
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.16, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawSpringPetal(p) {
+    const r = p.size;
+    ctx.rotate(p.angle);
+    if (p.kind === 1) {
+      // 5-petal sakura blossom
+      ctx.globalAlpha = p.alpha * 0.92;
+      ctx.shadowColor = "rgba(236, 72, 153, 0.18)";
+      ctx.shadowBlur = 4;
+      for (let i = 0; i < 5; i++) {
+        ctx.save();
+        ctx.rotate((i * Math.PI * 2) / 5);
+        const g = ctx.createLinearGradient(0, 0, 0, -r);
+        g.addColorStop(0, p.color.base);
+        g.addColorStop(1, p.color.tip);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(r * 0.45, -r * 0.35, r * 0.4, -r * 0.9, 0.08 * r, -r * 0.85);
+        ctx.lineTo(0, -r * 0.72);
+        ctx.lineTo(-0.08 * r, -r * 0.85);
+        ctx.bezierCurveTo(-r * 0.4, -r * 0.9, -r * 0.45, -r * 0.35, 0, 0);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = "#F59E0B";
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.14, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
+    // Single notched sakura petal with 3D flutter
+    const tilt = Math.cos(p.flip);
+    ctx.scale(1, 0.35 + 0.65 * Math.abs(tilt));
+    ctx.globalAlpha = p.alpha;
+    ctx.shadowColor = "rgba(190, 24, 93, 0.14)";
+    ctx.shadowBlur = 4 * p.z;
+
+    const grad = ctx.createLinearGradient(0, r * 0.9, 0, -r);
+    grad.addColorStop(0, p.color.base);
+    grad.addColorStop(0.75, p.color.tip);
+    grad.addColorStop(1, "#FFFFFF");
+    ctx.fillStyle = grad;
+
+    ctx.beginPath();
+    ctx.moveTo(0, r * 0.9);
+    ctx.bezierCurveTo(r * 0.85, r * 0.3, r * 0.78, -r * 0.75, r * 0.22, -r);
+    ctx.lineTo(0, -r * 0.74);
+    ctx.lineTo(-r * 0.22, -r);
+    ctx.bezierCurveTo(-r * 0.78, -r * 0.75, -r * 0.85, r * 0.3, 0, r * 0.9);
+    ctx.closePath();
+    ctx.fill();
+
+    // Delicate inner vein
+    ctx.strokeStyle = "rgba(244, 114, 150, 0.35)";
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    ctx.moveTo(0, r * 0.8);
+    ctx.quadraticCurveTo(r * 0.05, 0, 0, -r * 0.6);
+    ctx.stroke();
+  }
+
+  function drawAutumnLeaf(p) {
+    const r = p.size;
+    const tilt = Math.cos(p.flip);
+    ctx.rotate(p.angle);
+    ctx.scale(1, 0.32 + 0.68 * Math.abs(tilt));
+    ctx.globalAlpha = p.alpha * (tilt < 0 ? 0.86 : 1);
+    ctx.shadowColor = "rgba(50, 25, 10, 0.16)";
+    ctx.shadowBlur = 5 * p.z;
+    ctx.shadowOffsetY = 2;
+
+    const grad = ctx.createLinearGradient(0, -r, 0, r);
+    grad.addColorStop(0, p.color.main);
+    grad.addColorStop(1, p.color.tip);
+    ctx.fillStyle = grad;
+
+    ctx.beginPath();
+    if (p.kind === 0) {
+      // Maple-like 5-lobe leaf
+      ctx.moveTo(0, -r);
+      ctx.lineTo(r * 0.22, -r * 0.5);
+      ctx.lineTo(r * 0.78, -r * 0.58);
+      ctx.lineTo(r * 0.52, -r * 0.12);
+      ctx.lineTo(r * 0.95, r * 0.12);
+      ctx.lineTo(r * 0.42, r * 0.38);
+      ctx.lineTo(r * 0.55, r * 0.72);
+      ctx.lineTo(0, r * 0.56);
+      ctx.lineTo(-r * 0.55, r * 0.72);
+      ctx.lineTo(-r * 0.42, r * 0.38);
+      ctx.lineTo(-r * 0.95, r * 0.12);
+      ctx.lineTo(-r * 0.52, -r * 0.12);
+      ctx.lineTo(-r * 0.78, -r * 0.58);
+      ctx.lineTo(-r * 0.22, -r * 0.5);
+    } else if (p.kind === 1) {
+      // Oak-style wavy lobed leaf
+      ctx.moveTo(0, -r);
+      ctx.bezierCurveTo(r * 0.4, -r * 0.85, r * 0.65, -r * 0.55, r * 0.38, -r * 0.35);
+      ctx.bezierCurveTo(r * 0.78, -r * 0.2, r * 0.75, r * 0.15, r * 0.36, r * 0.22);
+      ctx.bezierCurveTo(r * 0.65, r * 0.45, r * 0.4, r * 0.72, 0, r * 0.72);
+      ctx.bezierCurveTo(-r * 0.4, r * 0.72, -r * 0.65, r * 0.45, -r * 0.36, r * 0.22);
+      ctx.bezierCurveTo(-r * 0.75, r * 0.15, -r * 0.78, -r * 0.2, -r * 0.38, -r * 0.35);
+      ctx.bezierCurveTo(-r * 0.65, -r * 0.55, -r * 0.4, -r * 0.85, 0, -r);
+    } else {
+      // Classic pointed birch/alder leaf
+      ctx.moveTo(0, -r);
+      ctx.bezierCurveTo(r * 0.75, -r * 0.3, r * 0.68, r * 0.5, 0, r * 0.75);
+      ctx.bezierCurveTo(-r * 0.68, r * 0.5, -r * 0.75, -r * 0.3, 0, -r);
+    }
+    ctx.closePath();
+    ctx.fill();
+
+    // Stem & veins
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.strokeStyle = p.color.vein;
+    ctx.lineWidth = Math.max(0.8, r * 0.065);
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 0.82);
+    ctx.lineTo(0, r * 1.05); // petiole stem
+    ctx.moveTo(0, -r * 0.3);
+    ctx.lineTo(r * 0.32, -r * 0.48);
+    ctx.moveTo(0, -r * 0.3);
+    ctx.lineTo(-r * 0.32, -r * 0.48);
+    ctx.moveTo(0, r * 0.12);
+    ctx.lineTo(r * 0.38, -r * 0.05);
+    ctx.moveTo(0, r * 0.12);
+    ctx.lineTo(-r * 0.38, -r * 0.05);
+    ctx.stroke();
+  }
+
+  function drawSummerMote(p) {
+    const pulse = 0.45 + 0.55 * Math.sin(windTime * p.pulseSpeed + p.phase);
+    ctx.globalAlpha = p.alpha * pulse;
+    const rad = p.size * 2.5;
+    const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, rad);
+    grad.addColorStop(0, "#FFFBEB");
+    grad.addColorStop(0.32, p.color);
+    grad.addColorStop(1, "rgba(245, 158, 11, 0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(0, 0, rad, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (p.kind === 1 && pulse > 0.7) {
+      ctx.rotate(p.angle);
+      ctx.strokeStyle = "rgba(255, 251, 235, 0.8)";
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(-rad * 0.7, 0);
+      ctx.lineTo(rad * 0.7, 0);
+      ctx.moveTo(0, -rad * 0.7);
+      ctx.lineTo(0, rad * 0.7);
+      ctx.stroke();
+    }
+  }
+
+  function drawSummerSunbeams() {
+    const pulse = 0.75 + 0.25 * Math.sin(windTime * 0.6);
+    ctx.save();
+    ctx.globalAlpha = 0.075 * pulse;
+    const g = ctx.createRadialGradient(width * 0.88, -height * 0.05, 10, width * 0.82, height * 0.1, Math.max(width, height) * 0.68);
+    g.addColorStop(0, "#FDE047");
+    g.addColorStop(0.45, "#FBBF24");
+    g.addColorStop(1, "rgba(251, 191, 36, 0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, width, height);
+    ctx.restore();
+  }
+
+  function drawDoomsdayEmber(p) {
+    const glow = p.alpha * (0.55 + 0.45 * Math.sin(windTime * p.pulseSpeed + p.phase));
+    ctx.globalAlpha = glow;
+    const rad = p.size * 3.1;
+    const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, rad);
+    grad.addColorStop(0, "#ECFDF5");
+    grad.addColorStop(0.32, p.color);
+    grad.addColorStop(1, "rgba(16, 185, 129, 0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(0, 0, rad, 0, Math.PI * 2);
+    ctx.fill();
   }
 
   function drawParticle(p, season) {
     ctx.save();
     ctx.translate(p.x, p.y);
-    if (season === "winter") {
-      ctx.rotate(p.angle);
-      ctx.globalAlpha = p.alpha;
-      ctx.strokeStyle = p.color;
-      ctx.lineWidth = 1.25;
-      const r = p.size;
-      for (let k = 0; k < 3; k++) {
-        ctx.beginPath();
-        ctx.moveTo(-r, 0);
-        ctx.lineTo(r, 0);
-        ctx.stroke();
-        ctx.rotate(Math.PI / 3);
-      }
-      ctx.fillStyle = "#FFFFFF";
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 0.25, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (season === "spring") {
-      ctx.rotate(p.angle);
-      ctx.scale(1, 0.45 + 0.55 * Math.abs(Math.cos(p.flip)));
-      ctx.globalAlpha = p.alpha;
-      ctx.fillStyle = p.color;
-      const r = p.size;
-      ctx.beginPath();
-      ctx.moveTo(0, -r);
-      ctx.bezierCurveTo(r * 0.9, -r * 0.5, r * 0.7, r * 0.7, 0, r * 0.85);
-      ctx.bezierCurveTo(-r * 0.7, r * 0.7, -r * 0.9, -r * 0.5, 0, -r);
-      ctx.closePath();
-      ctx.fill();
-    } else if (season === "doomsday") {
-      const glow = p.alpha * (0.6 + 0.4 * Math.sin(p.tick * p.pulseSpeed));
-      ctx.globalAlpha = glow;
-      const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, p.size * 3.2);
-      grad.addColorStop(0, "#D1FAE5");
-      grad.addColorStop(0.35, p.color);
-      grad.addColorStop(1, "rgba(16, 185, 129, 0)");
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(0, 0, p.size * 3.2, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (season === "summer") {
-      const glowAlpha = p.alpha * (0.55 + 0.45 * Math.sin(p.tick * p.pulseSpeed));
-      ctx.globalAlpha = glowAlpha;
-      const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, p.size * 2.2);
-      grad.addColorStop(0, p.color);
-      grad.addColorStop(1, "rgba(245, 197, 91, 0)");
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(0, 0, p.size * 2.2, 0, Math.PI * 2);
-      ctx.fill();
-    } else {
-      // autumn leaf
-      ctx.rotate(p.angle);
-      ctx.scale(1, 0.45 + 0.55 * Math.abs(Math.cos(p.flip)));
-      ctx.globalAlpha = p.alpha;
-      ctx.fillStyle = p.color;
-      const r = p.size;
-      ctx.beginPath();
-      if (p.kind === 0) {
-        ctx.moveTo(0, -r);
-        ctx.quadraticCurveTo(r * 0.45, -r * 0.55, r * 0.85, -r * 0.35);
-        ctx.quadraticCurveTo(r * 0.55, 0, r * 0.75, r * 0.45);
-        ctx.quadraticCurveTo(r * 0.25, r * 0.4, 0, r);
-        ctx.quadraticCurveTo(-r * 0.25, r * 0.4, -r * 0.75, r * 0.45);
-        ctx.quadraticCurveTo(-r * 0.55, 0, -r * 0.85, -r * 0.35);
-        ctx.quadraticCurveTo(-r * 0.45, -r * 0.55, 0, -r);
-      } else {
-        ctx.moveTo(0, -r);
-        ctx.bezierCurveTo(r * 0.85, -r * 0.3, r * 0.7, r * 0.65, 0, r);
-        ctx.bezierCurveTo(-r * 0.7, r * 0.65, -r * 0.85, -r * 0.3, 0, -r);
-      }
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = "rgba(255,248,235,0.35)";
-      ctx.lineWidth = 0.9;
-      ctx.beginPath();
-      ctx.moveTo(0, -r * 0.75);
-      ctx.lineTo(0, r * 0.85);
-      ctx.stroke();
-    }
+    if (season === "winter") drawSnowflake(p);
+    else if (season === "spring") drawSpringPetal(p);
+    else if (season === "doomsday") drawDoomsdayEmber(p);
+    else if (season === "summer") drawSummerMote(p);
+    else drawAutumnLeaf(p);
     ctx.restore();
   }
 
-  function animate() {
+  let lastTs = performance.now();
+
+  function animate(now = performance.now()) {
+    const dt = Math.min(0.05, Math.max(0.004, (now - lastTs) / 1000));
+    lastTs = now;
+    const frameScale = dt * 60;
+
     ctx.clearRect(0, 0, width, height);
     const season = state.season;
+
     if (season !== "off") {
+      windTime += dt;
+      pointerBreeze *= Math.pow(0.92, frameScale);
+      const globalGust = Math.sin(windTime * 0.5) * 0.42 + Math.sin(windTime * 1.23) * 0.22 + pointerBreeze;
+
+      if (season === "summer") drawSummerSunbeams();
+
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        p.tick += 1;
-        p.y += p.speedY;
-        p.x += p.speedX + Math.sin(p.tick * p.swayFreq) * p.swayAmp;
-        p.angle += p.spin;
-        if (p.flip !== undefined) p.flip += p.flipSpeed;
+        p.y += p.speedY * frameScale;
+        const sway = Math.sin(windTime * p.swayFreq + p.phase) * p.swayAmp;
+        p.x += (p.speedX + sway + globalGust * p.z * 0.55) * frameScale;
+        p.angle += p.spin * frameScale;
+        if (p.flip !== undefined) p.flip += p.flipSpeed * dt;
 
         if (season === "summer" || season === "doomsday") {
-          if (p.y < -30) particles[i] = createParticle(season, false);
+          if (p.y < -35) particles[i] = createParticle(season, false);
         } else {
-          if (p.y > height + 40) particles[i] = createParticle(season, false);
+          if (p.y > height + 45) particles[i] = createParticle(season, false);
         }
-        if (p.x > width + 40) p.x = -30;
-        else if (p.x < -40) p.x = width + 30;
+        if (p.x > width + 45) p.x = -35;
+        else if (p.x < -45) p.x = width + 35;
 
         drawParticle(p, season);
       }
 
-      // Occasional green arcane lightning arcs in Avengers: Doomsday mode
+      // Branched arcane lightning arcs in Avengers: Doomsday mode
       if (season === "doomsday") {
-        if (Math.random() < 0.025 && lightningBolts.length < 2) {
+        if (Math.random() < 0.025 * frameScale && lightningBolts.length < 2) {
           const startX = Math.random() < 0.5 ? Math.random() * width * 0.25 : width * 0.75 + Math.random() * width * 0.25;
           const pts = [{ x: startX, y: 0 }];
+          const forks = [];
           let cx = startX, cy = 0;
-          for (let sIdx = 0; sIdx < 7; sIdx++) {
-            cx += (Math.random() - 0.5) * 90;
-            cy += height / 7;
+          for (let sIdx = 0; sIdx < 8; sIdx++) {
+            cx += (Math.random() - 0.5) * 95;
+            cy += height / 8;
             pts.push({ x: cx, y: cy });
+            if (sIdx > 1 && sIdx < 6 && Math.random() < 0.45) {
+              forks.push([
+                { x: cx, y: cy },
+                { x: cx + (Math.random() - 0.5) * 85, y: cy + 45 + Math.random() * 45 },
+                { x: cx + (Math.random() - 0.5) * 110, y: cy + 85 + Math.random() * 55 }
+              ]);
+            }
           }
-          lightningBolts.push({ pts, life: 1.0 });
+          lightningBolts.push({ pts, forks, life: 1.0 });
         }
         for (let b = lightningBolts.length - 1; b >= 0; b--) {
           const bolt = lightningBolts[b];
           ctx.save();
-          ctx.globalAlpha = bolt.life * 0.65;
+          ctx.globalAlpha = bolt.life * 0.68;
           ctx.strokeStyle = "#34D399";
           ctx.shadowColor = "#10B981";
-          ctx.shadowBlur = 14;
-          ctx.lineWidth = 2;
+          ctx.shadowBlur = 16;
+          ctx.lineWidth = 2.1;
           ctx.beginPath();
           bolt.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
           ctx.stroke();
+          ctx.lineWidth = 1.1;
+          bolt.forks.forEach(fk => {
+            ctx.beginPath();
+            fk.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+            ctx.stroke();
+          });
           ctx.restore();
-          bolt.life -= 0.06;
+          bolt.life -= 0.055 * frameScale;
           if (bolt.life <= 0) lightningBolts.splice(b, 1);
         }
       }
