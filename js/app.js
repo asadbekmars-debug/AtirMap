@@ -295,7 +295,7 @@ function renderProducts() {
     const isCheapest = offers.length > 1 && offers[0].id === item.id;
     return `
       <article style="animation-delay:${delayMs}ms" class="card-animate group bg-white rounded-3xl border border-[#E8E0D4] hover:border-gold-400 hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
-        <div class="relative aspect-square bg-sand overflow-hidden">
+        <div class="relative aspect-[4/3] sm:aspect-square bg-sand overflow-hidden">
           <img src="${item.image}" data-fallback="${IMAGES.amber}" alt="${item.brand} ${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
           <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
             <span class="px-2.5 py-1 rounded-full bg-obsidian/80 backdrop-blur-sm text-ivory text-[11px] font-medium">${shop.name}</span>
@@ -315,7 +315,7 @@ function renderProducts() {
           ${item.notes ? `<p class="text-xs text-obsidian/55 mt-1.5 line-clamp-1">${item.notes}</p>` : ""}
 
           <div class="mt-auto pt-4">
-            <div class="flex items-baseline gap-2 mb-3">
+            <div class="flex items-baseline flex-wrap gap-x-2 gap-y-1 mb-3">
               <span class="text-lg font-bold text-obsidian">${formatPrice(item.price)}</span>
               ${item.oldPrice ? `<span class="text-xs text-obsidian/40 line-through">${formatPrice(item.oldPrice)}</span>` : ""}
               ${offers.length > 1 ? `<button type="button" data-detail-id="${item.id}" class="detail-btn ml-auto text-[11px] font-semibold text-gold-600 hover:underline cursor-pointer">${t("cmpBadge")(offers.length)}</button>` : ""}
@@ -497,11 +497,11 @@ function openProductModal(productId) {
 
   const content = document.getElementById("modal-content");
   content.innerHTML = `
-    <div class="sm:col-span-5 bg-sand relative min-h-[260px]">
+    <div class="sm:col-span-5 bg-sand relative h-56 sm:h-auto sm:min-h-[280px]">
       <img src="${item.image}" alt="${item.brand} ${item.name}" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${IMAGES.amber}'" />
       ${item.discount > 0 ? `<span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold">${t("modalDiscount")(item.discount)}</span>` : ""}
     </div>
-    <div class="sm:col-span-7 p-6 flex flex-col">
+    <div class="sm:col-span-7 p-5 sm:p-6 flex flex-col">
       <div class="text-xs uppercase tracking-widest text-gold-600 font-semibold">${item.brand}</div>
       <h3 class="font-display text-2xl font-bold text-obsidian mt-1">${item.name}</h3>
       <div class="text-xs text-obsidian/60 mt-1">${(t("gMap")[item.gender] || item.gender)} · ${item.volume}</div>

@@ -75,9 +75,19 @@ body {
   font-weight: 700;
 }
 #tashkent-map {
-  height: 480px;
+  height: 300px;
   width: 100%;
   z-index: 1;
+}
+@media (min-width: 640px) {
+  #tashkent-map {
+    height: 380px;
+  }
+}
+@media (min-width: 1024px) {
+  #tashkent-map {
+    height: 480px;
+  }
 }
 .custom-pin {
   display: flex;
