@@ -13,6 +13,14 @@ function t(key) {
   return dict[key] !== undefined ? dict[key] : I18N.uz[key];
 }
 
+function getCurrentSeason(date = new Date()) {
+  const m = date.getMonth(); // 0 = Yanvar ... 11 = Dekabr
+  if (m === 11 || m <= 1) return "winter";
+  if (m >= 2 && m <= 4) return "spring";
+  if (m >= 5 && m <= 7) return "summer";
+  return "autumn";
+}
+
 const state = {
   selectedShop: "all",
   selectedGender: "all",
@@ -23,7 +31,7 @@ const state = {
   activeMapShopId: null,
   userPos: null,
   visibleCount: 24,
-  season: "autumn",
+  season: getCurrentSeason(),
   lang: loadLang(),
   favorites: loadFavorites()
 };
@@ -1129,11 +1137,25 @@ function initSeasonalEffects() {
     if (notify) showToast((t("seasonToast") && t("seasonToast")[newSeason]) || "");
   }
 
+  let userPickedSeason = false;
+  let lastAutoSeason = getCurrentSeason();
+
   document.querySelectorAll(".season-btn").forEach(btn => {
-    btn.addEventListener("click", () => setSeason(btn.dataset.season, true));
+    btn.addEventListener("click", () => {
+      userPickedSeason = true;
+      setSeason(btn.dataset.season, true);
+    });
   });
 
-  setSeason("autumn", false);
+  setSeason(lastAutoSeason, false);
+  setInterval(() => {
+    if (userPickedSeason) return;
+    const current = getCurrentSeason();
+    if (current !== lastAutoSeason) {
+      lastAutoSeason = current;
+      setSeason(current, true);
+    }
+  }, 60 * 60 * 1000);
   if (seasonAnimFrame) cancelAnimationFrame(seasonAnimFrame);
   animate();
 }
