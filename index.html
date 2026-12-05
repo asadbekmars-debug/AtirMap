@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AtirMap Tashkent — Toshkentdagi barcha atir do'konlari, xarita va narxlar</title>
+  <meta name="description" content="Toshkentdagi atir do'konlaridagi minglab original atir narxlari bir joyda. Narxlarni solishtiring, eng yaqin do'konni xaritada toping." />
+  <meta name="keywords" content="atir Toshkent, parfyum narxlari, atir do'konlari, духи Ташкент, парфюмерия Ташкент" />
+  <meta name="theme-color" content="#181512" />
+  <link rel="canonical" href="https://atirmap-tashkent.vercel.app/" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" hreflang="uz" href="https://atirmap-tashkent.vercel.app/" />
+
+  <!-- Open Graph / ijtimoiy tarmoqlar -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AtirMap Tashkent" />
+  <meta property="og:title" content="AtirMap Tashkent — atir narxlari va do'konlar xaritasi" />
+  <meta property="og:description" content="Toshkentdagi atir do'konlari, narxlarni solishtirish va interaktiv xarita." />
+  <meta property="og:url" content="https://atirmap-tashkent.vercel.app/" />
+  <meta property="og:image" content="https://atirmap-tashkent.vercel.app/assets/img/hero-1.jpg" />
+  <meta property="og:locale" content="uz_UZ" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vendor/swiper/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="css/tailwind.css?v=1.2.2" />
+  <link rel="stylesheet" href="css/style.css?v=1.2.2" />
+  <script src="vendor/swiper/swiper-bundle.min.js" defer></script>
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script src="vendor/lucide/lucide.min.js" defer></script>
+  <script src="js/data.js?v=1.2.2" defer></script>
+  <script src="js/catalog.js?v=1.2.2" defer></script>
+  <script src="js/i18n.js?v=1.2.2" defer></script>
+  <script src="js/features.js?v=1.2.2" defer></script>
+  <script src="js/a11y.js?v=1.2.2" defer></script>
+  <script src="js/app.js?v=1.2.2" defer></script>
+  <!-- SEO:JSONLD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://atirmap-tashkent.vercel.app/#website","url":"https://atirmap-tashkent.vercel.app/","name":"AtirMap Tashkent","inLanguage":["uz","ru","en"]},{"@type":"Store","name":"Parfum Gallery","url":"https://parfumgallery.uz/catalog","address":{"@type":"PostalAddress","streetAddress":"Mirzo-Ulug'bek tumani, Massiv Oloy 5 (va Tashkent City Mall)","addressLocality":"Toshkent","addressCountry":"UZ"},"geo":{"@type":"GeoCoordinates","latitude":41.318019,"longitude":69.287534},"telephone":"+998 90 122 00 03"},{"@type":"Store","name":"Bloom Beauty Shop","url":"https://bloombeauty.uz/uz/catalog/parfyumeriya","address":{"@type":"PostalAddress","streetAddress":"O'zbekiston Ovozi ko'chasi 22 (Ц-1) & Tashkent City Mall","addressLocality":"Toshkent","addressCountry":"UZ"},"geo":{"@type":"GeoCoordinates","latitude":41.311787,"longitude":69.28934},"telephone":"+998 99 431 77 88"},{"@type":"Store","name":"Perfumer.uz","url":"https://perfumer.uz/uz","address":{"@type":"PostalAddress","streetAddress":"Chilonzor tumani, 5-mavze, Toshkent","addressLocality":"Toshkent","addressCountry":"UZ"},"geo":{"@type":"GeoCoordinates","latitude":41.292542,"longitude":69.234479}},{"@type":"Store","name":"Elisium Parfum","url":"https://elisium.uz/vse-aromaty","address":{"@type":"PostalAddress","streetAddress":"Taras Shevchenko ko'chasi 40А, Toshkent","addressLocality":"Toshkent","addressCountry":"UZ"},"geo":{"@type":"GeoCoordinates","latitude":41.298863,"longitude":69.278955},"telephone":"+998 99 277 27 29"},{"@type":"Store","name":"Letoile","url":"https://www.letoile.uz/","address":{"@type":"PostalAddress","streetAddress":"Tashkent City Mall, Botir Zokirov ko'chasi 7","addressLocality":"Toshkent","addressCountry":"UZ"},"geo":{"@type":"GeoCoordinates","latitude":41.316276,"longitude":69.252473},"telephone":"+998 78 333 23 00"},{"@type":"Store","name":"Elore Parfume","url":"https://parfumelux.uz/","address":{"@type":"PostalAddress","streetAddress":"Toshkent shahri (onlayn do'kon va yetkazish)","addressLocality":"Toshkent","addressCountry":"UZ"},"geo":{"@type":"GeoCoordinates","latitude":41.31111,"longitude":69.27972}},{"@type":"Store","name":"Orris Parfumerie","url":"https://orrisparfumerie.com/","address":{"@type":"PostalAddress","streetAddress":"Yahyo G'ulomov ko'chasi 13, Toshkent","addressLocality":"Toshkent","addressCountry":"UZ"},"geo":{"@type":"GeoCoordinates","latitude":41.306694,"longitude":69.288899},"telephone":"+998 93 008 88 80"},{"@type":"Store","name":"Brevan Parfums","url":"https://brevan.uz/","address":{"@type":"PostalAddress","streetAddress":"Oqqo'rg'on ko'chasi & Chilonzor, Toshkent","addressLocality":"Toshkent","addressCountry":"UZ"},"geo":{"@type":"GeoCoordinates","latitude":41.336092,"longitude":69.301745},"telephone":"+998 55 517 22 44"},{"@type":"Store","name":"Toshkent Parfum","url":"https://toshkent-parfum.uz/","address":{"@type":"PostalAddress","streetAddress":"Turkiston ko'chasi 12A, Mirobod tumani","addressLocality":"Toshkent","addressCountry":"UZ"},"geo":{"@type":"GeoCoordinates","latitude":41.292508,"longitude":69.286609},"telephone":"+998 95 145 55 66"}]}</script>
+  <!-- SEO:JSONLD:END -->
+</head>
+<body class="antialiased selection:bg-gold-500/20 selection:text-obsidian overflow-x-hidden">
+  <!-- Falling Autumn Leaves Canvas -->
+  <canvas id="autumn-leaves-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-[#E8E0D4]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#banner" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-obsidian text-gold-400 flex items-center justify-center shadow-sm">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="font-display text-lg sm:text-xl font-bold tracking-tight text-obsidian block leading-none">AtirMap</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gold-600 font-semibold block mt-0.5">Toshkent</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-xs xl:text-sm font-medium text-obsidian/80 whitespace-nowrap">
+        <a href="#banner" data-i18n="navDeals" class="hover:text-gold-600 transition-colors">Aksiyalar</a>
+        <a href="#katalog" data-i18n="navCatalog" class="hover:text-gold-600 transition-colors">Atirlar katalogi</a>
+        <a href="#xarita" data-i18n="navMap" class="hover:text-gold-600 transition-colors">Xaritada ko'rish</a>
+        <a href="#dokonlar" data-i18n="navStores" class="hover:text-gold-600 transition-colors">Do'kon saytlari</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Language Switcher (UZ / RU / EN) -->
+        <div class="inline-flex items-center p-0.5 rounded-full bg-white border border-[#E4DACB] shadow-xs" role="group" aria-label="Til tanlash">
+          <button type="button" data-lang="uz" class="lang-btn px-2 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer bg-obsidian text-ivory">UZ</button>
+          <button type="button" data-lang="ru" class="lang-btn px-2 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer text-obsidian/65 hover:bg-sand">RU</button>
+          <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer text-obsidian/65 hover:bg-sand">EN</button>
+        </div>
+
+        <!-- 4-Season Animation Switcher -->
+        <div class="inline-flex items-center p-1 rounded-full bg-white border border-[#E4DACB] shadow-xs" role="group" aria-label="Fasl animatsiyasi">
+          <button type="button" data-season="autumn" title="Kuz — barglar" class="season-btn px-2 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer bg-amber-100 text-amber-900">🍂</button>
+          <button type="button" data-season="winter" title="Qish — qor uchqunlari" class="season-btn px-2 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer text-obsidian/65 hover:bg-sand">❄️</button>
+          <button type="button" data-season="spring" title="Bahor — gul barglari" class="season-btn px-2 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer text-obsidian/65 hover:bg-sand">🌸</button>
+          <button type="button" data-season="summer" title="Yoz — quyosh uchqunlari" class="season-btn px-2 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer text-obsidian/65 hover:bg-sand">☀️</button>
+          <button type="button" data-season="doomsday" title="Avengers: Doomsday rejimi" class="season-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer text-emerald-700 hover:bg-emerald-50 inline-flex items-center gap-1">🛡️ <span class="hidden lg:inline">Doomsday</span></button>
+          <button type="button" data-season="off" title="Animatsiyani o'chirish" class="season-btn px-2 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer text-obsidian/50 hover:bg-sand">✕</button>
+        </div>
+
+        <button id="open-quiz-btn" type="button" class="hidden 2xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-obsidian hover:bg-gold-600 text-ivory text-xs font-semibold shadow-xs transition-all cursor-pointer whitespace-nowrap">
+          <i data-lucide="wand-2" class="w-3.5 h-3.5 text-gold-400"></i>
+          <span data-i18n="quizBtnShort">Ifor tanlash</span>
+        </button>
+
+        <button id="open-auth-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 whitespace-nowrap rounded-full bg-white border border-[#E4DACB] hover:border-gold-500 text-xs font-semibold text-obsidian shadow-xs transition-all cursor-pointer">
+          <i data-lucide="user" class="w-3.5 h-3.5 text-gold-600"></i>
+          <span id="auth-btn-label" data-i18n="authBtn">Kirish</span>
+        </button>
+
+        <button id="open-admin-btn" type="button" title="Admin panel" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-full bg-white border border-[#E4DACB] hover:border-gold-500 text-xs font-semibold text-obsidian shadow-xs transition-all cursor-pointer whitespace-nowrap">
+          <i data-lucide="shield" class="w-3.5 h-3.5 text-gold-600"></i>
+          <span class="hidden xl:inline" data-i18n="adminBtn">Admin</span>
+        </button>
+
+        <button id="open-fav-btn" type="button" class="relative inline-flex items-center gap-2 px-3 py-2 rounded-full bg-white border border-[#E4DACB] hover:border-gold-500 text-sm font-medium text-obsidian shadow-xs transition-all cursor-pointer">
+          <i data-lucide="heart" class="w-4 h-4 text-gold-600"></i>
+          <span class="hidden xl:inline" data-i18n="savedBtn">Saralangan</span>
+          <span id="fav-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-obsidian text-ivory text-xs font-semibold">0</span>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Menyu" class="lg:hidden p-2 rounded-xl bg-white border border-[#E4DACB] text-obsidian">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#E8E0D4] bg-ivory px-4 py-3 space-y-1">
+      <a href="#banner" data-i18n="navDeals" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-sand">Aksiyalar</a>
+      <a href="#katalog" data-i18n="navCatalog" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-sand">Atirlar katalogi</a>
+      <a href="#xarita" data-i18n="navMap" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-sand">Xaritada ko'rish</a>
+      <a href="#dokonlar" data-i18n="navStores" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-sand">Do'kon saytlari</a>
+      <button id="mobile-quiz-btn" type="button" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-gold-600 hover:bg-sand cursor-pointer"><span data-i18n="mobileQuizBtn">✨ Menga mos atirni top (Test)</span></button>
+      <button id="mobile-auth-btn" type="button" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-obsidian hover:bg-sand cursor-pointer"><span data-i18n="authMobileBtn">👤 Kirish / Ro'yxatdan o'tish</span></button>
+      <button id="mobile-admin-btn" type="button" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-gold-600 hover:bg-sand cursor-pointer"><span data-i18n="adminMobileBtn">⚙️ Admin panel</span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Swiper Promotional Banner -->
+    <section id="banner" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+      <div class="swiper hero-swiper rounded-3xl overflow-hidden shadow-xl border border-[#E6DDD0]">
+        <div class="swiper-wrapper">
+          <!-- Slide 1 -->
+          <div class="swiper-slide relative min-h-[380px] sm:min-h-[450px] lg:min-h-[500px] flex items-end sm:items-center">
+            <img src="assets/img/hero-1.jpg" fetchpriority="high" decoding="async" alt="Parfum Gallery aksiyasi" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-obsidian/65 to-obsidian/15"></div>
+            <div class="relative z-10 max-w-xl p-6 sm:p-10 lg:p-14 text-ivory">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/25 border border-gold-400/40 text-gold-400 text-xs font-semibold tracking-wider uppercase mb-4">
+                <i data-lucide="percent" class="w-3.5 h-3.5"></i> Parfum Gallery · Oloy 5
+              </span>
+              <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-3">
+                <span data-i18n-html="slide1Title">Selektiv atirlarga <span class="text-gold-400">−40% gacha</span> chegirma</span>
+              </h1>
+              <p class="text-sm sm:text-base text-ivory/80 leading-relaxed mb-6">
+                <span data-i18n="slide1Desc">Narciso Rodriguez, Begim, Hugo Boss va Dolce &amp; Gabbana original flakonlari parfumgallery.uz saytida maxsus narxlarda.</span>
+              </p>
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" data-banner-shop="parfumgallery" class="banner-filter-btn px-5 py-3 rounded-full bg-gold-500 hover:bg-gold-600 text-white text-sm font-semibold transition-all shadow-lg cursor-pointer inline-flex items-center gap-2">
+                  <span data-i18n="slide1Cta">Chegirmali atirlarni ko'rish</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <a href="#xarita" class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/25 text-ivory text-sm font-medium transition-all inline-flex items-center gap-2">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i> <span data-i18n="findOnMap">Xaritada topish</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="swiper-slide relative min-h-[380px] sm:min-h-[450px] lg:min-h-[500px] flex items-end sm:items-center">
+            <img src="assets/img/hero-2.jpg" loading="lazy" decoding="async" alt="Bloom Beauty kolleksiyasi" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian/85 via-obsidian/55 to-obsidian/10"></div>
+            <div class="relative z-10 max-w-xl p-6 sm:p-10 lg:p-14 text-ivory">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/30 text-gold-400 text-xs font-semibold tracking-wider uppercase mb-4">
+                <i data-lucide="flower-2" class="w-3.5 h-3.5"></i> Bloom Beauty Shop · Ц-1 &amp; City Mall
+              </span>
+              <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-3">
+                <span data-i18n="slide2Title">1851+ original iforlar bitta katalogda</span>
+              </h2>
+              <p class="text-sm sm:text-base text-ivory/85 leading-relaxed mb-6">
+                <span data-i18n="slide2Desc">Memo Paris, Maison Margiela Replica, Valentino, Lancome va Prada parfyumeriyasi bloombeauty.uz saytidan bevosita.</span>
+              </p>
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" data-banner-shop="bloombeauty" class="banner-filter-btn px-5 py-3 rounded-full bg-gold-500 hover:bg-gold-600 text-white text-sm font-semibold transition-all shadow-lg cursor-pointer inline-flex items-center gap-2">
+                  <span data-i18n="slide2Cta">Bloom Beauty atirlari</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <a href="https://bloombeauty.uz/uz/catalog/parfyumeriya" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/25 text-ivory text-sm font-medium transition-all inline-flex items-center gap-2">
+                  bloombeauty.uz <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="swiper-slide relative min-h-[380px] sm:min-h-[450px] lg:min-h-[500px] flex items-end sm:items-center">
+            <img src="assets/img/hero-3.jpg" loading="lazy" decoding="async" alt="Perfumer.uz erkaklar kolleksiyasi" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-obsidian/65 to-obsidian/15"></div>
+            <div class="relative z-10 max-w-xl p-6 sm:p-10 lg:p-14 text-ivory">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/35 text-sky-200 text-xs font-semibold tracking-wider uppercase mb-4">
+                <i data-lucide="truck" class="w-3.5 h-3.5"></i> Perfumer.uz · Toshkent
+              </span>
+              <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-3">
+                <span data-i18n="slide3Title">Dior Sauvage va Armani xitlari 1–3 kunda</span>
+              </h2>
+              <p class="text-sm sm:text-base text-ivory/80 leading-relaxed mb-6">
+                <span data-i18n="slide3Desc">Chanel, Dior, Giorgio Armani va Marc Jacobs original atirlarini Toshkentdagi barcha do'konlar bo'yicha solishtiring.</span>
+              </p>
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" data-banner-shop="perfumer" class="banner-filter-btn px-5 py-3 rounded-full bg-gold-500 hover:bg-gold-600 text-white text-sm font-semibold transition-all shadow-lg cursor-pointer inline-flex items-center gap-2">
+                  <span data-i18n="slide3Cta">Perfumer.uz katalogi</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-banner-shop="elore" class="banner-filter-btn px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/25 text-ivory text-sm font-medium transition-all cursor-pointer">
+                  <span data-i18n="slide3Cta2">12 oyga bo'lib to'lash (Elore)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-button-prev hidden sm:flex"></div>
+        <div class="swiper-button-next hidden sm:flex"></div>
+        <div class="swiper-pagination !bottom-4"></div>
+      </div>
+
+      <!-- Quick Stats Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-5 reveal-item">
+        <div class="bg-white rounded-2xl p-4 border border-[#E8E0D4] flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-sand text-gold-600 flex items-center justify-center shrink-0">
+            <i data-lucide="store" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-xl font-bold text-obsidian leading-tight" id="stat-shops-count">9 ta</div>
+            <div class="text-xs text-obsidian/60" data-i18n="statShopsLabel">Saytli atir do'konlari</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-[#E8E0D4] flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-sand text-gold-600 flex items-center justify-center shrink-0">
+            <i data-lucide="spray-can" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-xl font-bold text-obsidian leading-tight" id="stat-products-count">32 ta</div>
+            <div class="text-xs text-obsidian/60" data-i18n="statProductsLabel">Haqiqiy narxli atirlar</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-[#E8E0D4] flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-sand text-gold-600 flex items-center justify-center shrink-0">
+            <i data-lucide="map" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-xl font-bold text-obsidian leading-tight" data-i18n="statMapTitle">Jonli xarita</div>
+            <div class="text-xs text-obsidian/60" data-i18n="statMapLabel">Toshkent bo'ylab nuqtalar</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-[#E8E0D4] flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-sand text-gold-600 flex items-center justify-center shrink-0">
+            <i data-lucide="tag" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-xl font-bold text-obsidian leading-tight">587 000+</div>
+            <div class="text-xs text-obsidian/60" data-i18n="statPriceLabel">so'mdan boshlanadi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Perfume Catalog Section -->
+    <section id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.18em] text-gold-600 font-semibold" data-i18n="catalogEyebrow">Toshkent do'konlari saytlaridan</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-obsidian mt-1" data-i18n="catalogTitle">Atirlar va rasmiy narxlar</h2>
+        </div>
+
+        <!-- Search & Sort Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative flex-1 sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-obsidian/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="search-input" type="text" placeholder="Brend, atir yoki do'kon..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#E4DACB] focus:border-gold-500 focus:outline-none text-sm text-obsidian placeholder:text-obsidian/45" />
+          </div>
+          <select id="sort-select" class="px-3.5 py-2.5 rounded-xl bg-white border border-[#E4DACB] focus:border-gold-500 focus:outline-none text-sm font-medium text-obsidian cursor-pointer">
+            <option value="default" data-i18n="sortDefault">Saralash: Standart</option>
+            <option value="price-asc" data-i18n="sortAsc">Avval arzonlari</option>
+            <option value="price-desc" data-i18n="sortDesc">Avval qimmatlari</option>
+            <option value="discount" data-i18n="sortDiscount">Chegirmalilar</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Shop Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-4" id="shop-filter-pills"></div>
+
+      <!-- Gender Filter + Fun Actions + Results Count -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="flex flex-wrap items-center gap-2" id="gender-filter-btns">
+          <button type="button" data-gender="all" data-i18n="genderAll" class="gender-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer bg-obsidian text-ivory">Barchasi</button>
+          <button type="button" data-gender="Ayollar" data-i18n="genderWomen" class="gender-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer bg-white border border-[#E4DACB] text-obsidian/80 hover:border-gold-500">Ayollar uchun</button>
+          <button type="button" data-gender="Erkaklar" data-i18n="genderMen" class="gender-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer bg-white border border-[#E4DACB] text-obsidian/80 hover:border-gold-500">Erkaklar uchun</button>
+          <button type="button" data-gender="Uniseks" data-i18n="genderUnisex" class="gender-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer bg-white border border-[#E4DACB] text-obsidian/80 hover:border-gold-500">Uniseks</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="roulette-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-gold-600 hover:from-amber-600 hover:to-gold-600 text-white text-xs font-semibold shadow-sm transition-all active:scale-95 cursor-pointer">
+            <span aria-hidden="true">🎲</span> <span data-i18n="rouletteBtn">Omadli atir</span>
+          </button>
+          <button id="catalog-quiz-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-gold-500/60 hover:bg-sand text-obsidian text-xs font-semibold transition-all cursor-pointer">
+            <span aria-hidden="true">✨</span> <span data-i18n="quizBtn">Menga mos atir</span>
+          </button>
+          <button id="battle-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E4DACB] hover:border-gold-500 hover:bg-sand text-obsidian text-xs font-semibold transition-all cursor-pointer">
+            <span aria-hidden="true">⚔️</span> <span data-i18n="battleBtn">Atirlar jangi</span>
+          </button>
+          <a href="#laboratoriya" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E4DACB] hover:border-gold-500 hover:bg-sand text-obsidian text-xs font-semibold transition-all">
+            <span aria-hidden="true">🧪</span> <span data-i18n="labBtn">Atir yaratish</span>
+          </a>
+          <div class="text-[11px] text-obsidian/50 pl-1" id="data-updated-note"></div>
+          <div class="text-xs text-obsidian/60 font-medium pl-1" id="results-meta">32 ta atir ko'rsatilmoqda</div>
+        </div>
+      </div>
+
+      <!-- Scent Notes Filter Bar -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5" id="note-filter-bar">
+        <span class="text-[11px] font-semibold text-obsidian/50 shrink-0 mr-1" data-i18n="byNote">Notaga ko'ra:</span>
+        <button type="button" data-note="all" data-i18n="noteAll" class="note-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer bg-sand text-obsidian border border-gold-400/60">Barcha notalar</button>
+        <button type="button" data-note="vanil" class="note-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer bg-white border border-[#E8E0D4] text-obsidian/75 hover:border-gold-500"><span data-i18n="noteVanilla">🍦 Vanil</span></button>
+        <button type="button" data-note="mushk" class="note-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer bg-white border border-[#E8E0D4] text-obsidian/75 hover:border-gold-500"><span data-i18n="noteMusk">🤍 Mushk</span></button>
+        <button type="button" data-note="ud|ambra|yog'och|sandal|kedr" class="note-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer bg-white border border-[#E8E0D4] text-obsidian/75 hover:border-gold-500"><span data-i18n="noteOud">🪵 Ud &amp; Ambra</span></button>
+        <button type="button" data-note="yasmin|atirgul|gul|pion" class="note-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer bg-white border border-[#E8E0D4] text-obsidian/75 hover:border-gold-500"><span data-i18n="noteFloral">🌹 Gulli</span></button>
+        <button type="button" data-note="sitrus|bergamot|limon|dengiz|neroli" class="note-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer bg-white border border-[#E8E0D4] text-obsidian/75 hover:border-gold-500"><span data-i18n="noteCitrus">🍋 Sitrus &amp; Salqin</span></button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+      <div id="load-more-wrap" class="hidden text-center mt-8">
+        <button id="load-more-btn" type="button" class="px-6 py-3 rounded-full bg-obsidian hover:bg-gold-600 text-ivory text-sm font-semibold shadow-md transition-colors cursor-pointer">Ko'proq ko'rsatish</button>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-14 bg-white rounded-3xl border border-[#E8E0D4]">
+        <div class="w-12 h-12 rounded-2xl bg-sand text-gold-600 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-display text-xl font-bold text-obsidian" data-i18n="emptyTitle">Mos atir topilmadi</h3>
+        <p class="text-sm text-obsidian/60 mt-1 mb-4" data-i18n="emptyDesc">Qidiruv so'zini o'zgartiring yoki filtrlarni tozalang.</p>
+        <button id="reset-filters-btn" type="button" class="px-5 py-2.5 rounded-full bg-obsidian text-ivory text-sm font-semibold hover:bg-gold-600 transition-colors cursor-pointer">
+          <span data-i18n="resetFilters">Filtrlarni tozalash</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Interactive Perfume Lab Section -->
+    <section id="laboratoriya" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 reveal-item">
+      <div class="bg-white rounded-3xl border border-[#E6DDD0] shadow-lg overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left: Live Glowing Bottle Visualizer -->
+          <div class="lg:col-span-5 bg-sand/70 p-6 sm:p-8 flex flex-col items-center justify-center relative border-b lg:border-b-0 lg:border-r border-[#E6DDD0]">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E6DDD0] text-gold-600 text-[11px] font-bold uppercase tracking-wider mb-5">
+              <span data-i18n="labBadge">🧪 Parfyum Laboratoriyasi</span>
+            </span>
+
+            <!-- Interactive Flacon + Mist Container -->
+            <div class="relative flex flex-col items-center my-2" id="lab-bottle-stage">
+              <!-- Atomizer Cap -->
+              <div class="w-11 h-7 rounded-t-lg bg-gradient-to-b from-amber-300 via-gold-500 to-amber-700 shadow-md border border-amber-200/40 relative z-10"></div>
+              <div class="w-6 h-3 bg-obsidian/85 relative z-10"></div>
+              <!-- Glass Flacon -->
+              <div class="w-40 h-48 rounded-3xl border-2 border-white/80 bg-white/35 backdrop-blur-md shadow-2xl relative overflow-hidden flex items-end justify-center p-1.5">
+                <div id="lab-liquid-fill" class="lab-liquid w-full rounded-2xl relative overflow-hidden" style="height: 76%; background: linear-gradient(180deg, #E2B86B 0%, #B87333 100%);">
+                  <div class="absolute inset-0 bg-gradient-to-tr from-black/10 via-white/25 to-transparent"></div>
+                </div>
+                <!-- Glass Label -->
+                <div class="absolute inset-x-4 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur-sm rounded-xl px-2.5 py-2 text-center shadow-sm border border-[#E8E0D4]">
+                  <div class="text-[9px] uppercase tracking-[0.2em] text-gold-600 font-bold">ATIRMAP LAB</div>
+                  <div id="lab-bottle-title" class="font-display text-xs font-bold text-obsidian leading-tight mt-0.5 truncate">Toshkent Oqshomi</div>
+                  <div id="lab-bottle-conc" class="text-[9px] text-obsidian/60 font-medium mt-0.5">Eau de Parfum</div>
+                </div>
+              </div>
+              <!-- Mist Anchor -->
+              <div id="lab-mist-origin" class="absolute -top-2 left-1/2 -translate-x-1/2 w-2 h-2 pointer-events-none"></div>
+            </div>
+
+            <!-- Spray Button with Synthesized Sound + Mist -->
+            <button id="lab-spray-btn" type="button" class="mt-6 px-6 py-3 rounded-full bg-obsidian hover:bg-gold-600 text-ivory text-xs font-bold shadow-lg transition-all active:scale-95 inline-flex items-center gap-2 cursor-pointer">
+              <span aria-hidden="true">💨</span> <span data-i18n="labSpray">Sepib ko'rish (Ovoz + Effekt)</span>
+            </button>
+
+            <!-- Longevity & Sillage Bars -->
+            <div class="w-full max-w-xs mt-6 space-y-2.5">
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-obsidian/75 mb-1">
+                  <span data-i18n="labLongevity">Chidamlilik</span>
+                  <span id="lab-longevity-text">8–10 soat</span>
+                </div>
+                <div class="h-2 rounded-full bg-white border border-[#E6DDD0] overflow-hidden">
+                  <div id="lab-longevity-bar" class="h-full rounded-full bg-gold-500 transition-all duration-500" style="width: 78%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-obsidian/75 mb-1">
+                  <span data-i18n="labSillage">Shleyf kuchi</span>
+                  <span id="lab-sillage-text">Kuchli</span>
+                </div>
+                <div class="h-2 rounded-full bg-white border border-[#E6DDD0] overflow-hidden">
+                  <div id="lab-sillage-bar" class="h-full rounded-full bg-amber-600 transition-all duration-500" style="width: 74%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 3-Layer Note Mixer + Matching Real Perfume -->
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-obsidian" data-i18n="labTitle">O'z atiringizni yarating</h2>
+              <p class="text-xs sm:text-sm text-obsidian/65 mt-1 mb-5"><span data-i18n="labDesc">3 qatlamli notalarni tanlang — flakon rangi o'zgaradi va Toshkent do'konlaridagi eng o'xshash haqiqiy atirni topib beramiz.</span></p>
+
+              <div class="space-y-4">
+                <div>
+                  <div class="text-xs font-bold text-obsidian mb-2"><span data-i18n="labStep1">1. Yuqori nota (Birinchi taassurot)</span></div>
+                  <div class="flex flex-wrap gap-2" id="lab-top-notes"></div>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-obsidian mb-2"><span data-i18n="labStep2">2. O'rta nota (Atirning yuragi)</span></div>
+                  <div class="flex flex-wrap gap-2" id="lab-heart-notes"></div>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-obsidian mb-2"><span data-i18n="labStep3">3. Asosiy nota (Uzoq qoluvchi shleyf)</span></div>
+                  <div class="flex flex-wrap gap-2" id="lab-base-notes"></div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between text-xs font-bold text-obsidian mb-1.5">
+                    <span data-i18n="labConc">Konsentratsiya</span>
+                    <span id="lab-conc-label" class="text-gold-600">EDP (20%)</span>
+                  </div>
+                  <input id="lab-conc-slider" type="range" min="1" max="3" step="1" value="2" class="w-full accent-amber-600 cursor-pointer" />
+                  <div class="flex justify-between text-[10px] text-obsidian/55 mt-0.5">
+                    <span data-i18n="labEdt">EDT (Yengil)</span>
+                    <span data-i18n="labEdp">EDP (Balansli)</span>
+                    <span data-i18n="labExtrait">Extrait (O'ta kuchli)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Closest Real Perfume Match in Tashkent -->
+            <div class="mt-6 pt-5 border-t border-[#ECE4D8]">
+              <div class="text-[11px] uppercase tracking-wider font-bold text-gold-600 mb-2"><span data-i18n="labMatchLabel">Sizning formulangizga eng o'xshash haqiqiy atir (Toshkentda):</span></div>
+              <div id="lab-match-card"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Map Section -->
+    <section id="xarita" class="bg-sand/70 border-y border-[#E6DDD0] py-12 reveal-item">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs uppercase tracking-[0.18em] text-gold-600 font-semibold" data-i18n="mapEyebrow">Interaktiv xarita</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-obsidian mt-1" data-i18n="mapTitle">Toshkent atir do'konlari xaritada</h2>
+            <p class="text-sm text-obsidian/65 mt-1"><span data-i18n="mapDesc">Istalgan do'konni tanlang — xarita manzilga yaqinlashadi, sayt va katalogini ko'rsatadi.</span></p>
+          </div>
+          <div class="flex flex-wrap gap-2 self-start sm:self-auto">
+            <button id="nearest-shop-btn" type="button" class="px-4 py-2.5 rounded-full bg-obsidian hover:bg-gold-600 text-ivory text-xs font-semibold shadow-xs transition-all inline-flex items-center gap-2 cursor-pointer">
+              <i data-lucide="locate-fixed" class="w-3.5 h-3.5"></i> <span data-i18n="nearestBtn">Menga eng yaqin do'kon</span>
+            </button>
+  <button id="reset-map-btn" type="button" class="px-4 py-2.5 rounded-full bg-white border border-[#DFD5C5] hover:border-gold-500 text-xs font-semibold text-obsidian shadow-xs transition-all inline-flex items-center gap-2 cursor-pointer">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-gold-600"></i> <span data-i18n="mapReset">Barcha do'konlarni ko'rsatish</span>
+          </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Map Sidebar Shop List -->
+          <div class="lg:col-span-4 bg-white rounded-3xl border border-[#E6DDD0] p-4 flex flex-col max-h-[480px]">
+            <div class="relative mb-3">
+              <i data-lucide="map-pin" class="w-4 h-4 text-gold-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="map-shop-search" type="text" placeholder="Do'kon yoki ko'cha bo'yicha qidirish..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-ivory border border-[#E6DDD0] focus:border-gold-500 focus:outline-none text-xs text-obsidian" />
+            </div>
+            <div id="map-shops-list" class="space-y-2 overflow-y-auto pr-1 flex-1"></div>
+          </div>
+
+          <!-- Leaflet Map Container -->
+          <div class="lg:col-span-8 bg-white rounded-3xl border border-[#E6DDD0] overflow-hidden shadow-md relative">
+            <div id="tashkent-map"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Tashkent Perfume Websites Directory -->
+    <section id="dokonlar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 reveal-item">
+      <div class="mb-7">
+        <span class="text-xs uppercase tracking-[0.18em] text-gold-600 font-semibold" data-i18n="storesEyebrow">Rasmiy manbalar</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-obsidian mt-1" data-i18n="storesTitle">Toshkentdagi barcha atir do'konlari saytlari</h2>
+        <p class="text-sm text-obsidian/65 mt-1"><span data-i18n="storesDesc">O'z rasmiy veb-saytiga ega ishonchli Toshkent parfyumeriya do'konlari katalogi.</span></p>
+      </div>
+
+      <div id="shops-directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian text-ivory/80 border-t border-white/10 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-lg bg-gold-500/20 text-gold-400 flex items-center justify-center">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </div>
+        <span class="font-display text-base font-semibold text-ivory">AtirMap Tashkent</span>
+      </div>
+      <p class="text-center sm:text-right text-ivory/55">
+        <span data-i18n="footerNote">Narxlar Toshkentdagi do'konlarning rasmiy saytlaridan olingan va do'kon aksiyalariga qarab yangilanib turishi mumkin.</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-[#E6DDD0] relative">
+      <button id="close-modal-btn" type="button" aria-label="Yopish" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-obsidian hover:text-ivory text-obsidian border border-[#E6DDD0] flex items-center justify-center transition-colors cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="modal-content" class="grid grid-cols-1 sm:grid-cols-12"></div>
+    </div>
+  </div>
+
+  <!-- Favorites / Comparison Drawer -->
+  <div id="fav-drawer-overlay" class="fixed inset-0 z-50 hidden bg-obsidian/50 backdrop-blur-xs">
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-ivory shadow-2xl border-l border-[#E6DDD0] flex flex-col">
+      <div class="p-5 border-b border-[#E6DDD0] flex items-center justify-between bg-white">
+        <div>
+          <h3 class="font-display text-xl font-bold text-obsidian" data-i18n="favTitle">Saralangan atirlar</h3>
+          <p class="text-xs text-obsidian/60" data-i18n="favSub">Narxlarni solishtirish ro'yxati</p>
+        </div>
+        <button id="close-fav-btn" type="button" aria-label="Yopish" class="w-9 h-9 rounded-full bg-sand hover:bg-obsidian hover:text-ivory flex items-center justify-center transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="fav-drawer-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+      <div class="p-5 border-t border-[#E6DDD0] bg-white space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-obsidian/65" data-i18n="favTotal">Jami qiymati:</span>
+          <span id="fav-total-price" class="font-bold text-obsidian text-base">0 so'm</span>
+        </div>
+        <button id="clear-fav-btn" type="button" class="w-full py-2.5 rounded-xl border border-[#DFD5C5] hover:bg-sand text-xs font-semibold text-obsidian transition-colors cursor-pointer">
+          <span data-i18n="favClear">Ro'yxatni tozalash</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Perfume Finder Quiz Modal -->
+  <div id="quiz-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#E6DDD0] relative p-6 sm:p-7">
+      <button id="close-quiz-btn" type="button" aria-label="Yopish" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sand hover:bg-obsidian hover:text-ivory text-obsidian flex items-center justify-center transition-colors cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sand text-gold-600 text-[11px] font-bold uppercase tracking-wider mb-3">
+        <span data-i18n="quizBadge">✨ Shaxsiy parfyum testi</span>
+      </div>
+      <h3 class="font-display text-2xl font-bold text-obsidian" data-i18n="quizTitle">Sizga eng mos atirni topamiz</h3>
+      <p class="text-xs text-obsidian/60 mt-1 mb-5"><span data-i18n="quizDesc">3 ta oddiy savolga javob bering — Toshkent do'konlaridan eng mos 3 ta atirni tanlab beramiz.</span></p>
+
+      <div id="quiz-body" class="space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- Scent Roulette Overlay -->
+  <div id="roulette-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/65 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border border-[#E6DDD0] relative">
+      <button id="close-roulette-btn" type="button" aria-label="Yopish" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-sand hover:bg-obsidian hover:text-ivory flex items-center justify-center transition-colors cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="text-xs font-bold uppercase tracking-widest text-gold-600 mb-2"><span data-i18n="rouletteTitle">🎲 Omadli atir ruletkasi</span></div>
+      <div id="roulette-stage" class="py-3"></div>
+    </div>
+  </div>
+
+  <!-- Perfume 1v1 Battle Modal -->
+  <div id="battle-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/65 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-[#E6DDD0] relative">
+      <button id="close-battle-btn" type="button" aria-label="Yopish" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sand hover:bg-obsidian hover:text-ivory text-obsidian flex items-center justify-center transition-colors cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="text-center mb-5">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sand text-gold-600 text-[11px] font-bold uppercase tracking-wider mb-2">
+          <span data-i18n="battleBadge">⚔️ Toshkent Atirlar Jangi</span>
+        </span>
+        <h3 class="font-display text-2xl font-bold text-obsidian" data-i18n="battleTitle">Qaysi biri kuchliroq?</h3>
+        <p class="text-xs text-obsidian/60 mt-1"><span data-i18n="battleDesc">Yoqqan atiringizni bosing — g'olib keyingi raqib bilan bellashadi!</span></p>
+      </div>
+      <div id="battle-stage"></div>
+    </div>
+  </div>
+
+  <!-- Registration / Login / Profile Modal -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/65 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-[#E6DDD0] relative">
+      <button id="close-auth-btn" type="button" aria-label="Yopish" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sand hover:bg-obsidian hover:text-ivory text-obsidian flex items-center justify-center transition-colors cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="auth-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Administrator Dashboard Modal -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-obsidian/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-[#E6DDD0] relative">
+      <div class="px-6 py-4 border-b border-[#E6DDD0] bg-ivory flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-obsidian text-gold-400 flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-obsidian leading-tight" data-i18n="adminPanelTitle">Admin Boshqaruv Paneli</h3>
+            <p class="text-[11px] text-obsidian/60" data-i18n="adminPanelSub">Foydalanuvchilar statistikasi va katalog boshqaruvi</p>
+          </div>
+        </div>
+        <button id="close-admin-btn" type="button" aria-label="Yopish" class="w-9 h-9 rounded-full bg-sand hover:bg-obsidian hover:text-ivory text-obsidian flex items-center justify-center transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="admin-modal-body" class="p-6 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-obsidian text-ivory text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400"></i>
+    <span id="toast-text">Saqlandi</span>
+  </div>
+</body>
+</html>

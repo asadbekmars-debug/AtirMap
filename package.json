@@ -1,0 +1,23 @@
+{
+  "name": "atirmap-tashkent",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Toshkentdagi atir do'konlari, narxlar va xarita",
+  "scripts": {
+    "start": "node server.js",
+    "build:css": "tailwindcss -i ./src/tailwind.css -o ./css/tailwind.css --minify",
+    "watch:css": "tailwindcss -i ./src/tailwind.css -o ./css/tailwind.css --watch",
+    "vendor": "node scripts/copy-vendor.js",
+    "build:seo": "node scripts/build-seo.js",
+    "build:all": "npm run vendor && npm run build:css && npm run build:seo"
+  },
+  "devDependencies": {
+    "leaflet": "1.9.4",
+    "lucide": "0.460.0",
+    "swiper": "11.2.10",
+    "tailwindcss": "3.4.17"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
